@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Eye, Target, Sparkles } from "lucide-react";
+import { Eye, Target, Shield, Lightbulb, Users, TrendingUp, Star, Heart } from "lucide-react";
+import Image from "next/image";
 
 const misi = [
   "Menyelenggarakan pembelajaran berkualitas berbasis kurikulum nasional dan penguatan karakter.",
@@ -12,12 +13,12 @@ const misi = [
 ];
 
 const nilai = [
-  { icon: "🎯", label: "Integritas", from: "from-rose-400", to: "to-pink-600", lightBg: "bg-rose-50", lightBorder: "border-rose-100", lightText: "text-rose-700" },
-  { icon: "💡", label: "Inovasi", from: "from-amber-400", to: "to-orange-500", lightBg: "bg-amber-50", lightBorder: "border-amber-100", lightText: "text-amber-700" },
-  { icon: "🤝", label: "Kolaborasi", from: "from-blue-400", to: "to-indigo-600", lightBg: "bg-blue-50", lightBorder: "border-blue-100", lightText: "text-blue-700" },
-  { icon: "🌱", label: "Pertumbuhan", from: "from-emerald-400", to: "to-teal-600", lightBg: "bg-emerald-50", lightBorder: "border-emerald-100", lightText: "text-emerald-700" },
-  { icon: "⭐", label: "Keunggulan", from: "from-violet-400", to: "to-purple-600", lightBg: "bg-violet-50", lightBorder: "border-violet-100", lightText: "text-violet-700" },
-  { icon: "❤️", label: "Kepedulian", from: "from-pink-400", to: "to-rose-600", lightBg: "bg-pink-50", lightBorder: "border-pink-100", lightText: "text-pink-700" },
+  { icon: Shield, label: "Integritas" },
+  { icon: Lightbulb, label: "Inovasi" },
+  { icon: Users, label: "Kolaborasi" },
+  { icon: TrendingUp, label: "Pertumbuhan" },
+  { icon: Star, label: "Keunggulan" },
+  { icon: Heart, label: "Kepedulian" },
 ];
 
 export default function VisiMisiSection() {
@@ -44,36 +45,37 @@ export default function VisiMisiSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, ease: "easeOut" }}
-            className="relative overflow-hidden rounded-[2rem] p-8 md:p-10 shadow-2xl shadow-blue-500/20"
-            style={{
-              background: "linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 30%, #7c3aed 65%, #4f46e5 100%)",
-            }}
+            className="relative overflow-hidden rounded-[2rem] p-8 md:p-10
+              bg-white dark:bg-white/[0.03]
+              border border-slate-200 dark:border-white/10
+              shadow-xl shadow-slate-200/80 dark:shadow-none"
           >
-            {/* Mesh orbs */}
-            <div className="absolute top-0 left-0 w-48 h-48 bg-white/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
-            <div className="absolute bottom-0 right-0 w-56 h-56 bg-purple-400/20 rounded-full blur-3xl translate-x-1/3 translate-y-1/3 pointer-events-none" />
-            <div className="absolute top-1/2 left-1/2 w-32 h-32 bg-blue-300/10 rounded-full blur-2xl -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
-
-            {/* Grid pattern */}
+            {/* Dot pattern */}
             <div
-              className="absolute inset-0 opacity-[0.06] pointer-events-none"
+              className="absolute inset-0 opacity-[0.35] dark:opacity-[0.03] pointer-events-none"
               style={{
-                backgroundImage: "linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)",
-                backgroundSize: "40px 40px",
+                backgroundImage: "radial-gradient(circle, #94a3b8 1px, transparent 1px)",
+                backgroundSize: "24px 24px",
               }}
             />
 
             <div className="relative z-10 flex flex-col md:flex-row md:items-center gap-6 md:gap-10">
-              <div className="shrink-0 w-14 h-14 bg-white/15 border border-white/25 rounded-2xl flex items-center justify-center backdrop-blur-sm">
-                <Eye size={24} className="text-white" />
-              </div>
+              <div className="shrink-0 w-14 h-14 rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-md bg-white dark:bg-white/5">
+                <Image
+                    src="https://img.pikbest.com/png-images/20241014/modern-school-logo-vector-design-artwork_10962285.png!bw700"
+                    alt="Logo Sekolah"
+                    width={56}
+                    height={56}
+                    className="w-full h-full object-contain p-1"
+                />
+                </div>
               <div>
-                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-blue-200/80 mb-3 block">
+                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 dark:text-slate-500 mb-3 block">
                   Visi Sekolah
                 </span>
-                <p className="text-white text-lg md:text-xl font-semibold leading-relaxed">
+                <p className="text-slate-900 dark:text-white text-lg md:text-xl font-semibold leading-relaxed">
                   "Menjadi sekolah unggul yang melahirkan generasi{" "}
-                  <span className="font-black text-yellow-300 drop-shadow-sm">
+                  <span className="font-black text-blue-600 dark:text-blue-400">
                     beriman, berilmu, berkarakter
                   </span>
                   , dan berdaya saing global."
@@ -89,17 +91,13 @@ export default function VisiMisiSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
             className="relative overflow-hidden rounded-[2rem] p-8 md:p-10
-              bg-slate-50 dark:bg-white/[0.03]
+              bg-white dark:bg-white/[0.03]
               border border-slate-200 dark:border-white/10
               shadow-xl shadow-slate-200/80 dark:shadow-none"
           >
-            {/* Light mode decoration */}
-            <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-blue-100/60 to-transparent dark:from-blue-500/5 rounded-full blur-3xl pointer-events-none translate-x-1/3 -translate-y-1/3" />
-            <div className="absolute bottom-0 left-0 w-48 h-48 bg-gradient-to-tr from-violet-100/40 to-transparent dark:from-violet-500/5 rounded-full blur-3xl pointer-events-none -translate-x-1/3 translate-y-1/3" />
-
             {/* Dot pattern */}
             <div
-              className="absolute inset-0 opacity-[0.4] dark:opacity-[0.03] pointer-events-none"
+              className="absolute inset-0 opacity-[0.35] dark:opacity-[0.03] pointer-events-none"
               style={{
                 backgroundImage: "radial-gradient(circle, #94a3b8 1px, transparent 1px)",
                 backgroundSize: "24px 24px",
@@ -157,10 +155,8 @@ export default function VisiMisiSection() {
           className="max-w-3xl mx-auto"
         >
           <div className="text-center mb-8">
-            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 dark:text-slate-500 flex items-center justify-center gap-2">
-              <Sparkles size={12} className="text-blue-500" />
+            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 dark:text-slate-500">
               Nilai-Nilai Kami
-              <Sparkles size={12} className="text-blue-500" />
             </span>
           </div>
 
@@ -172,27 +168,24 @@ export default function VisiMisiSection() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.06, duration: 0.4 }}
-                className="group relative"
+                className="group flex flex-col items-center gap-3 p-4 md:p-5 rounded-[1.5rem]
+                  bg-white dark:bg-white/[0.02]
+                  border border-slate-200 dark:border-white/10
+                  shadow-md shadow-slate-200/60 dark:shadow-none
+                  hover:shadow-xl hover:shadow-blue-500/10
+                  hover:-translate-y-1.5
+                  hover:border-blue-200 dark:hover:border-blue-500/20
+                  transition-all duration-300 cursor-default"
               >
-                {/* Light mode card */}
-                <div className={`relative overflow-hidden flex flex-col items-center gap-3 p-4 md:p-5 rounded-[1.5rem] border
-                  hover:-translate-y-2 hover:shadow-xl transition-all duration-300 cursor-default
-                  ${n.lightBg} ${n.lightBorder}
-                  dark:hidden`}
-                >
-                  <span className="text-2xl group-hover:scale-110 transition-transform duration-300">{n.icon}</span>
-                  <span className={`text-[11px] font-bold tracking-wide text-center leading-tight ${n.lightText}`}>{n.label}</span>
+                <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-400/20 flex items-center justify-center group-hover:bg-blue-600 group-hover:border-blue-600 transition-all duration-300">
+                  <n.icon
+                    size={18}
+                    className="text-blue-600 dark:text-blue-400 group-hover:text-white transition-colors duration-300"
+                  />
                 </div>
-
-                {/* Dark mode card */}
-                <div className={`relative overflow-hidden hidden dark:flex flex-col items-center gap-3 p-4 md:p-5 rounded-[1.5rem]
-                  bg-gradient-to-br ${n.from} ${n.to}
-                  hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 cursor-default shadow-lg`}
-                >
-                  <div className="absolute -top-4 -right-4 w-16 h-16 bg-white/10 rounded-full blur-xl pointer-events-none group-hover:scale-150 transition-transform duration-500" />
-                  <span className="text-2xl group-hover:scale-110 transition-transform duration-300 relative z-10">{n.icon}</span>
-                  <span className="text-[11px] font-bold text-white/90 tracking-wide text-center leading-tight relative z-10">{n.label}</span>
-                </div>
+                <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400 tracking-wide text-center leading-tight">
+                  {n.label}
+                </span>
               </motion.div>
             ))}
           </div>
